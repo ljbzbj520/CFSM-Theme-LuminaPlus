@@ -4,12 +4,12 @@ import UplotReact from "uplot-react";
 import type uPlot from "uplot";
 import { Eye, EyeOff, RefreshCw, SlidersHorizontal } from "lucide-react";
 import { usePingRecords } from "@/hooks/useRecords";
-import { useNodeMeta, useShowThreeNetDetails } from "@/hooks/useNode";
+import { useNodeMeta, useNodeMetrics, useShowThreeNetDetails } from "@/hooks/useNode";
 import { useCarrierNames } from "@/hooks/usePublicConfig";
 import { useNodeMultiPingTaskIds } from "@/hooks/usePingOverview";
 import { useThemeSettings } from "@/hooks/useThemeSettings";
 import { isHomepageMultiPingConfigured, orderTasksByCardLines } from "@/utils/pingTasks";
-import { carrierTaskName, resolveCarrierNames } from "@/services/cfsm/mappers";
+import { carrierTaskName, disabledCarrierTaskIds, resolveCarrierNames } from "@/services/cfsm/mappers";
 import { InstancePanel, InstanceChartLoading } from "./InstancePanel";
 import {
   buildChartTooltipHooks,
@@ -297,14 +297,19 @@ export function PingChart({
     }
     return resolveCarrierNames(nodeMeta?.carrierNames, carrierNames);
   }, [carrierNames, serverCarrierNames, uuid, nodeMeta?.carrierNames]);
-  const tasks = useMemo(
-    () =>
-      orderTasksByCardLines(data?.tasks ?? [], cardOrder).map((task) => ({
+  // 后台刚关掉的线路（探测目标填 0）马上从图上去掉，不等历史里的旧数据过期。看的是节点当前数据，
+  // 实时帧每两秒来一次，所以拼成字符串当依赖：关掉的线路没变就不重算图表。
+  const liveMetrics = useNodeMetrics(uuid);
+  const disabledKey = disabledCarrierTaskIds(liveMetrics?.ping).join(",");
+  const tasks = useMemo(() => {
+    const disabled = new Set(disabledKey ? disabledKey.split(",").map(Number) : []);
+    return orderTasksByCardLines(data?.tasks ?? [], cardOrder)
+      .filter((task) => !disabled.has(task.id))
+      .map((task) => ({
         ...task,
         name: carrierTaskName(task.id, resolvedCarrierNames),
-      })),
-    [cardOrder, data, resolvedCarrierNames],
-  );
+      }));
+  }, [cardOrder, data, disabledKey, resolvedCarrierNames]);
   const taskLabels = useMemo(() => {
     const counts = new Map<string, number>();
     for (const task of tasks) {
@@ -424,12 +429,19 @@ export function PingChart({
       cutPeak ? SMOOTH_WINDOW_POINTS_PEAK : SMOOTH_WINDOW_POINTS,
     );
 
+    // 丢包样本的时刻就是上面的锚点（`times` 里的某一个），查它在降采样里落进了哪一格。
+    const sourceIndex = reduced.sourceIndex;
+    const indexOfTime = sourceIndex
+      ? new Map(times.map((time, index) => [time, sourceIndex[index]] as const))
+      : null;
+    const resolveLossIndex = indexOfTime ? (time: number) => indexOfTime.get(time) : undefined;
+
     return {
       data: [reduced.times, ...smoothed] as uPlot.AlignedData,
       // 归到与折线同一套时间格上，色带才能和曲线逐像素对齐。削峰/平滑只作用于延迟，
       // 丢包始终是真实值。
       loss: taskKeys.map((key) =>
-        bucketPingLoss(lossSamples.get(key) ?? [], reduced.times),
+        bucketPingLoss(lossSamples.get(key) ?? [], reduced.times, resolveLossIndex),
       ),
     };
   }, [cutPeak, data, sortedRecords, taskKeySet, taskKeys, tasks]);
