@@ -547,6 +547,16 @@ export const zh = {
   "settings.searchLines": "搜索线路",
   "settings.noLines": "没有可用的探测线路。",
   "settings.noMatchingLines": "没有匹配的线路。",
+  "assets.sortMonthly": "均价",
+  "assets.viewDetails": "原明细",
+  "assets.viewBilling": "均价账单",
+  "assets.perYear": "{value}/年",
+  "assets.monthlyUnit": "/月",
+  "assets.billingSummary": "计费 {n} 台 · 月均 {monthly} · 年付 {yearly}",
+  "assets.sortMonthlyDesc": "月均 ↓ 从高到低",
+  "assets.sortMonthlyAsc": "月均 ↑ 从低到高",
+  "assets.daysLeftShort": "剩 {n} 天",
+  "assets.expiredDaysShort": "已过期 {n} 天",
   // @@entries
 } as const;
 

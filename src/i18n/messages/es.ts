@@ -545,5 +545,15 @@ export const es: Messages = {
   "settings.searchLines": "Buscar líneas",
   "settings.noLines": "No hay líneas de sondeo disponibles.",
   "settings.noMatchingLines": "No hay líneas que coincidan.",
+  "assets.sortMonthly": "Mes",
+  "assets.viewDetails": "Detalle",
+  "assets.viewBilling": "Facturas",
+  "assets.perYear": "{value}/año",
+  "assets.monthlyUnit": "/mes",
+  "assets.billingSummary": "{n} pagos · {monthly}/mes · {yearly}/año",
+  "assets.sortMonthlyDesc": "Mensual ↓ Mayor a menor",
+  "assets.sortMonthlyAsc": "Mensual ↑ Menor a mayor",
+  "assets.daysLeftShort": "Faltan {n} d",
+  "assets.expiredDaysShort": "Vencido hace {n} d",
   // @@entries
 };

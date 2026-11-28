@@ -545,5 +545,15 @@ export const en: Messages = {
   "settings.searchLines": "Search lines",
   "settings.noLines": "No probe lines available.",
   "settings.noMatchingLines": "No matching lines.",
+  "assets.sortMonthly": "Avg/mo",
+  "assets.viewDetails": "Details",
+  "assets.viewBilling": "Billing",
+  "assets.perYear": "{value}/yr",
+  "assets.monthlyUnit": "/mo",
+  "assets.billingSummary": "{n} billed · {monthly}/mo · {yearly}/yr",
+  "assets.sortMonthlyDesc": "Monthly ↓ High to Low",
+  "assets.sortMonthlyAsc": "Monthly ↑ Low to High",
+  "assets.daysLeftShort": "{n}d left",
+  "assets.expiredDaysShort": "Expired {n}d ago",
   // @@entries
 };

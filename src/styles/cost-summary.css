@@ -215,15 +215,16 @@
 
 .cost-summary-sort-tabs {
   display: flex;
-  width: min(190px, 100%);
+  width: auto;
+  max-width: 100%;
   min-width: 0;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   overflow-x: auto;
   border: 1px solid color-mix(in srgb, var(--border-strong) 42%, transparent);
   border-radius: 12px;
   background: var(--surface);
-  padding: 4px;
+  padding: 3px;
 }
 
 .cost-summary-sort-tab {
@@ -234,7 +235,7 @@
   border: 1px solid transparent;
   border-radius: 8px;
   color: var(--text-secondary);
-  padding: 0 9px;
+  padding: 0 7px;
   font-size: 11px;
   font-weight: 650;
   line-height: 1;
@@ -755,5 +756,219 @@
   .assets-ledger-row,
   .cost-summary-action.is-spinning svg {
     animation: none;
+  }
+}
+
+/* 均价账单视图（类 Wallos 月均 / 年付 + 周期百分比进度条，保持 LuminaPlus 原生视觉语言） */
+.assets-desktop-tools {
+  display: inline-flex;
+  margin-left: auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.assets-billing-view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.assets-billing-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface-a);
+  padding: 8px 12px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.assets-billing-summary {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.assets-billing-sort-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 42%, transparent);
+  border-radius: 8px;
+  background: var(--surface-elev);
+  color: var(--text-secondary);
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.assets-billing-sort-pill:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.assets-billing-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.assets-billing-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--hairline) 84%, transparent);
+  border-radius: 14px;
+  background: var(--surface-elev);
+  color: var(--text-primary);
+  padding: 10px 12px 13px;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.assets-billing-card:hover {
+  background: var(--hover-bg-a);
+}
+
+.assets-billing-card[data-counted="false"] {
+  opacity: 0.64;
+}
+
+.assets-billing-card[data-renewal-tone="warning"] {
+  --assets-renewal-color: var(--status-warning);
+  border-color: color-mix(in srgb, var(--status-warning) 35%, var(--hairline));
+}
+
+.assets-billing-card[data-renewal-tone="critical"] {
+  --assets-renewal-color: var(--status-error);
+  border-color: color-mix(in srgb, var(--status-error) 40%, var(--hairline));
+}
+
+.assets-billing-row1,
+.assets-billing-row2 {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.assets-billing-prices {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+}
+
+.assets-billing-monthly {
+  color: color-mix(in srgb, var(--status-success) 88%, var(--text-primary));
+  font-size: 14px;
+  font-weight: 780;
+  white-space: nowrap;
+}
+
+.assets-billing-monthly small {
+  margin-left: 1px;
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+.assets-billing-yearly {
+  margin-top: 2px;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.assets-billing-expiry {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-tertiary);
+  font-family: var(--font-numeric);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.assets-billing-days {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.assets-billing-days[data-tone="warning"] {
+  color: var(--status-warning);
+  font-weight: 650;
+  opacity: 1;
+}
+
+.assets-billing-days[data-tone="critical"] {
+  color: var(--status-error);
+  font-weight: 700;
+  opacity: 1;
+}
+
+.assets-billing-right-meta {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.assets-billing-pct {
+  color: var(--text-tertiary);
+  font-family: var(--font-numeric);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.assets-billing-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: color-mix(in srgb, var(--hairline) 75%, transparent);
+}
+
+.assets-billing-progress-bar {
+  height: 100%;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  transition: width 320ms ease;
+}
+
+.assets-billing-card[data-renewal-tone="warning"] .assets-billing-progress-bar {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.assets-billing-card[data-renewal-tone="critical"] .assets-billing-progress-bar {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+@media (max-width: 720px) {
+  .assets-desktop-tools {
+    display: none;
+  }
+
+  .assets-billing-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
   }
 }
