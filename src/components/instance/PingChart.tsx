@@ -945,6 +945,7 @@ export function PingChart({
           gutter={Y_AXIS_SIZE + CHART_PADDING_LEFT}
           rightPad={CHART_PADDING_RIGHT}
           isDark={isDark}
+          fillEnd={liveMetrics?.online !== false}
           cursorLeft={cursorLeft}
         />
       )}
